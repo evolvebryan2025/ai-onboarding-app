@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tech App — Product Spec &amp; Build Focus</title>
+<style>
+  :root{
+    --bg:#0a0a0a; --panel:#141414; --panel2:#1c1c1c; --line:#2a2a2a;
+    --red:#ef4444; --text:#ededed; --muted:#9a9a9a; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; padding:0 0 80px;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px}
+  header{
+    background:linear-gradient(160deg,#1a0000 0%,#0a0a0a 60%);
+    border-bottom:1px solid var(--line); padding:56px 0 40px; margin-bottom:40px;
+  }
+  header .wrap{display:flex; flex-direction:column; gap:10px}
+  .badge{display:inline-block; align-self:flex-start; background:var(--red); color:#fff;
+    font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    padding:5px 12px; border-radius:6px}
+  h1{font-size:38px; margin:8px 0 4px; color:var(--white); font-weight:800; letter-spacing:-.02em}
+  .sub{color:var(--muted); font-size:15px}
+  .meta{display:flex; flex-wrap:wrap; gap:18px; margin-top:16px; font-size:13px; color:var(--muted)}
+  .meta b{color:var(--text); font-weight:600}
+  h2{font-size:24px; color:var(--white); margin:48px 0 8px; padding-bottom:10px;
+    border-bottom:2px solid var(--red); letter-spacing:-.01em}
+  h3{font-size:18px; color:var(--white); margin:28px 0 6px}
+  .lead{font-size:17px; color:#cfcfcf; background:var(--panel); border:1px solid var(--line);
+    padding:18px 22px; border-radius:10px; margin:16px 0}
+  p{margin:10px 0}
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:14px;
+    background:var(--panel); border-radius:10px; overflow:hidden}
+  th{background:var(--panel2); color:var(--white); text-align:left; padding:12px 14px;
+    font-size:12px; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--line)}
+  td{padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#1a1a1a}
+  .focus{color:var(--red); font-weight:700}
+  ol,ul{padding-left:22px} li{margin:7px 0}
+  li b{color:var(--white)}
+  blockquote{margin:14px 0; padding:14px 18px; background:var(--panel2);
+    border:1px solid var(--line); color:#c9c9c9; font-style:italic; border-radius:8px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 24px 20px; margin:18px 0}
+  .pill{display:inline-block; background:#241313; color:var(--red); border:1px solid #3a1d1d;
+    font-size:12px; font-weight:600; padding:3px 10px; border-radius:20px; margin:2px 4px 2px 0}
+  code{background:#222; color:#ffb4b4; padding:2px 6px; border-radius:5px; font-size:13px}
+  .foot{margin-top:50px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px}
+  a{color:var(--red)}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px}
+    h1{font-size:32px}
+    h2{font-size:22px}
+  }
+  @media (max-width:560px){
+    header{padding:40px 0 30px; margin-bottom:30px}
+    h1{font-size:26px}
+    h2{font-size:20px; margin:36px 0 8px}
+    h3{font-size:16px}
+    .lead{font-size:15px; padding:14px 16px}
+    .meta{gap:10px}
+    /* let wide tables scroll instead of squashing */
+    table{display:block; overflow-x:auto; white-space:nowrap}
+    .card{padding:6px 16px 16px}
+  }
+  @media (max-width:375px){
+    .wrap{padding:0 14px}
+    h1{font-size:23px}
+    body{font-size:15px}
+    .badge{font-size:11px; padding:4px 9px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">Active &middot; Onboarding App is the focus</span>
+    <h1>AI Tech App</h1>
+    <div class="sub">Product Spec &amp; Build Focus &mdash; AI Tech Solutions (Juan Martinez)</div>
+    <div class="meta">
+      <span><b>Owner:</b> Bryan (build)</span>
+      <span><b>Created:</b> 2026-06-25</span>
+      <span><b>Source:</b> Jun 25 &amp; Jun 12 Juan x Bryan calls</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <p class="lead">A white-label SaaS that lets a business log in, talk to a conversational onboarding agent, tell it what they need, and have their marketing systems built for them. Sold as a two-app system: a low-ticket <b>Onboarding App</b> as the entry point and a <b>Fulfillment App</b> that builds everything.</p>
+
+  <h2>Two-App Architecture</h2>
+  <table>
+    <tr><th></th><th>App 1 &mdash; Onboarding App</th><th>App 2 &mdash; Fulfillment App</th></tr>
+    <tr><td><b>Role</b></td><td>Entry / low-ticket. Collects what the client needs and produces starter assets.</td><td>Builds everything (funnels, campaigns, automations) via the agent teams.</td></tr>
+    <tr><td><b>Client value</b></td><td>Talk to an agent, get a complete breakdown of ICP, offer, and copy.</td><td>Hands-off build of the full backend system.</td></tr>
+    <tr><td><b>Deadline</b></td><td class="focus">2 weeks (web-first, with the webinar)</td><td>~30 days, end of July</td></tr>
+    <tr><td><b>Status</b></td><td class="focus">FOCUS NOW</td><td>Phase 2</td></tr>
+  </table>
+  <blockquote>"the onboarding app is going to be the entry, the lower ticket ... once we get people onboarded on the onboarding app, now they need everything to be built. So that's where we have the fulfillment app." &mdash; Juan, 06-25</blockquote>
+
+  <h2>App 1 &mdash; Onboarding App <span class="focus">(focus, 2 weeks)</span></h2>
+  <h3>What it is</h3>
+  <p>A web app (computer-first, mobile later) where each client logs in, talks to a conversational onboarding agent, tells it what they want it for, and gets their starter assets plus a dashboard. The differentiator versus everyone else: onboarding is a <b>conversation, not a form</b>.</p>
+
+  <h3>Core features (must-have for v1)</h3>
+  <div class="card">
+  <ol>
+    <li><b>Per-client login</b> &mdash; like any SaaS tool.</li>
+    <li><b>Conversational onboarding</b> &mdash; the client talks to the agent. No form. It asks what services they provide and what they need, then collects business, offer, location, and ICP.</li>
+    <li><b>Use-case selection</b> &mdash; the agent asks what the client wants it for (onboard clients, interview salespeople, other) and adapts.</li>
+    <li><b>Prompt playground</b> &mdash; edit <b>persona</b> + <b>onboarding-agent prompt</b> in plain English; the system rewrites the prompt and updates the knowledge base + voice-agent system prompt. Provider choice (OpenAI / OpenRouter) on the <b>client's own credentials</b>.</li>
+    <li><b>Custom dashboard</b> &mdash; analytics, data collected, generated email copy, templates, and campaign analytics, so clients never open GHL directly.</li>
+    <li><b>Generated starter assets</b> &mdash; FB/ad copy, email copy, voice-agent copy, landing-page prompt, graphics, and the returnable breakdown the prospect receives.</li>
+  </ol>
+  </div>
+
+  <h3>Promo funnel (ships with the app)</h3>
+  <ul>
+    <li>BSL auto-plays when the visitor lands.</li>
+    <li>After ~30&ndash;60 seconds, a <b>pop-up form</b> appears; the visitor enters info to keep watching (high conversion, ~80% per Juan).</li>
+    <li>Purpose: <b>promote the app and collect leads</b> for the webinar.</li>
+  </ul>
+
+  <h3>Out of scope for App 1 v1</h3>
+  <p><span class="pill">Mobile app</span><span class="pill">Live auto-build (that is App 2)</span><span class="pill">Jarvis / Zoe OS (phase 3)</span></p>
+
+  <h3>Proposed tech approach (to confirm)</h3>
+  <ul>
+    <li><b>Web app:</b> Next.js + Tailwind, deployed to Vercel.</li>
+    <li><b>Auth + per-client data:</b> Supabase (login, client records, collected data, saved prompts).</li>
+    <li><b>Agent layer:</b> onboarding agent wired to OpenAI/OpenRouter on the client's key; system prompt + knowledge base stored per client.</li>
+    <li><b>Asset generation:</b> reuse existing AI-Team agent chains and the NAN backend that already produces copy/templates.</li>
+    <li><b>GHL:</b> stays as the execution backend; the dashboard surfaces its analytics.</li>
+  </ul>
+
+  <h2>App 2 &mdash; Fulfillment App (phase 2, end of July)</h2>
+  <p>The app that actually <b>builds everything</b> automatically. The 100-agent white-label teams (six human leads, each running ~100 AI agents) plug into the existing NAN backend and produce the funnels, campaigns, landing pages, graphics, and automations built manually today.</p>
+  <blockquote>Bryan: "two weeks is not enough for that one ... we'll get there by July, end of July." The hard part is testing, not building.</blockquote>
+  <h3>Possible phase-3 add-on &mdash; Jarvis / Zoe OS</h3>
+  <p>Evaluate white-labeling <b>Zoe OS</b> (a rebranded Jarvis) as a bundled add-on that connects APIs and integrations for clients. Competitors sell Jarvis at ~$100/mo plus tech-support upsell; AI Tech's edge is the two purpose-built apps plus this as support.</p>
+
+  <h2>Timeline</h2>
+  <table>
+    <tr><th>Milestone</th><th>Target</th></tr>
+    <tr><td>Upgrade Claude to Max, start build</td><td>2026-06-25 / next day</td></tr>
+    <tr><td>Onboarding app draft for Juan</td><td>~1 week (by 2026-07-02)</td></tr>
+    <tr><td class="focus">Onboarding app + webinar live</td><td class="focus">2 weeks (by ~2026-07-09)</td></tr>
+    <tr><td>Fulfillment app</td><td>End of July 2026</td></tr>
+  </table>
+
+  <h2>Cadence &amp; Ops</h2>
+  <ul>
+    <li><b>Trello</b> is the system of record: daily communication, documents, tool logins, webinar kit.</li>
+    <li><b>Monday + Friday</b> recap meetings with Kristen (East Coast morning). Bryan + Juan keep night meetings.</li>
+    <li>Bryan earns a <b>sales commission</b> on top of salary once selling starts.</li>
+  </ul>
+
+  <h2>Open Questions to Confirm with Juan</h2>
+  <div class="card">
+  <ol>
+    <li><b>Pricing</b> for the onboarding app (Juan: "We have to test it").</li>
+    <li><b>Voice vs chat</b> for the in-app onboarding agent.</li>
+    <li>Confirm the <b>tech stack</b> (Next.js + Supabase + Vercel) before scaffolding.</li>
+    <li>Does the dashboard pull GHL analytics <b>live via API</b>, or a synced snapshot?</li>
+    <li>Which <b>asset types</b> are in App 1 v1 vs deferred to App 2 (landing page + graphics generation flagged as still-missing).</li>
+  </ol>
+  </div>
+
+  <div class="foot">
+    AI Tech Solutions &middot; Onboarding App is the active focus &middot; Generated 2026-06-25
+  </div>
+
+</div>
+</body>
+</html>
